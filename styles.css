@@ -1,0 +1,136 @@
+/* Black sky theme: Dark background with starry effect */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #000011, #000033); /* Deep night sky gradient */
+    color: #e0e0e0; /* Light text for contrast */
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Starry background animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                      radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                      radial-gradient(1px 1px at 90px 40px, #eee, transparent),
+                      radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                      radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.container {
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent dark overlay */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 255, 0.3); /* Glowing blue shadow */
+}
+
+h1 {
+    color: #00ffff; /* Cyan glow */
+    text-shadow: 0 0 10px #00ffff;
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input {
+    background: #222;
+    color: #fff;
+    width: 200px;
+}
+
+button {
+    background: #00ffff;
+    color: #000;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #0099cc;
+}
+
+.hidden {
+    display: none;
+}
+
+.aqi-display {
+    margin: 20px 0;
+}
+
+.aqi-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+    transition: all 0.5s;
+}
+
+#aqiStatus {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.pollutants {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.pollutants ul {
+    list-style: none;
+    padding: 0;
+}
+
+.pollutants li {
+    margin: 5px 0;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+#error {
+    color: #ff6666;
+    margin-top: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    input {
+        width: 150px;
+    }
+}

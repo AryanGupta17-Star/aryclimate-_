@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQI Monitor - Black Sky Theme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AQI Monitor</h1>
+        <p>Enter a city to check air quality.</p>
+        <input type="text" id="cityInput" placeholder="e.g., New York">
+        <button id="fetchBtn">Get AQI</button>
+        <div id="results" class="hidden">
+            <h2 id="cityName"></h2>
+            <div class="aqi-display">
+                <div class="aqi-circle" id="aqiCircle"></div>
+                <p id="aqiStatus"></p>
+            </div>
+            <div class="pollutants">
+                <h3>Pollutants</h3>
+                <ul id="pollutantList"></ul>
+            </div>
+        </div>
+        <div id="error" class="hidden"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
